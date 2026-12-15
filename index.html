@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>항공서비스마케팅 기말 암기 드릴</title>
-<meta name="claude:search" content="항공서비스마케팅 기말고사 범위 14개 단원을 시험형 전체쓰기(단원 제목만 보고 원문을 전부 써서 줄별 채점), 빈칸 채우기, 객관식·OX 세 가지 방식으로 반복 암기하는 문제 앱. 직접 쓴 답을 원문과 줄마다 비교해 채점하고 틀린 문제는 오답노트에 모인다. 하늘색 헤더에 구름과 비행기 진도 표시가 있는 밝고 둥근 카드형 화면.">
+<meta name="claude:search" content="항공서비스마케팅 기말고사 범위 14개 단원을 시험형 전체쓰기(단원 제목만 보고 원문을 전부 써서 줄별 채점), 빈칸 채우기, 객관식·OX로 반복 암기하고, PDF 원문을 핵심어 강조와 함께 읽는 문제 앱. 원문 탭에서는 핵심어를 가렸다가 하나씩 확인할 수 있고 정답에는 참고 그림이 붙는다. 직접 쓴 답을 원문과 줄마다 비교해 채점하고 틀린 문제는 오답노트에 모인다. 하늘색 헤더에 구름과 비행기 진도 표시가 있는 밝고 둥근 카드형 화면.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,7 @@ h1{font:400 clamp(30px,5.6vw,48px)/1.1 'Jua','Noto Sans KR',sans-serif;margin:0 
 </style>
 <div class="ctl"><div class="wrap">
 <div class="tabs" id="tabs">
+<button data-m="o">원문</button>
 <button data-m="e">시험형 전체쓰기 <small id="nE"></small></button>
 <button data-m="c">빈칸 <small id="nC"></small></button>
 <button data-m="m">객관식·OX <small id="nM"></small></button>
@@ -153,6 +154,44 @@ textarea.big{min-height:420px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .sum span{border-radius:99px;padding:5px 14px;font-weight:700;font-size:15px;background:var(--soft)}
 .sum .big{background:var(--sky);color:#fff;font:400 18px 'Jua',sans-serif}
+mark.k{background:none;color:var(--red);font-weight:700}
+.hidek .osec .ref{display:none}
+.hidek .osec .btns::before{content:'가리기 중에는 참고 그림이 숨겨져요';display:block;width:100%;font-size:13px;color:var(--mut)}
+.hidek mark.k:not(.shown){color:transparent;background:var(--soft);border-bottom:2px dashed var(--red);border-radius:4px;cursor:pointer;user-select:none}
+.fg{display:inline-block;font-size:12px;font-weight:700;background:var(--sun);color:#fff;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px;line-height:1.6}
+.ref{margin-top:20px;padding:18px clamp(12px,2.5vw,20px);border:1.5px dashed var(--line);border-radius:18px}
+.rt{font:400 19px/1.3 'Jua',sans-serif;color:var(--sky);margin:0 0 12px}
+.f{margin:0 0 20px}.f:last-child{margin-bottom:0}
+.f figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+.pk{border-radius:50%;text-align:center}
+.pk1{background:color-mix(in srgb,var(--sky) 12%,var(--card));padding:16px 9% 20px;max-width:620px;margin:0 auto}
+.pk2{background:color-mix(in srgb,var(--sky) 26%,var(--card));padding:14px 9% 18px;margin:8px 0}
+.pk3{background:var(--sky);color:#fff;padding:16px 8%;margin:8px 0}
+.pk .lb{margin:0;font-weight:700;font-size:15px;line-height:1.35}.pk .lb small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.pk .ds{margin:0;font-size:13.5px;line-height:1.5}
+.brace{text-align:center;font-size:14.5px;margin:10px 0 0}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:4px 12px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--sky) 32%,transparent),transparent)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.spec div{background:var(--soft);border-radius:14px;padding:10px;font-size:13.5px;line-height:1.45}.spec b{display:block;color:var(--sky);font-size:15px;margin-bottom:2px}
+@media(max-width:560px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tier{margin-top:8px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}.tier b{color:var(--sun);margin-right:8px}
+.mul{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mb{background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;min-width:72px}.mb small{display:block;font-size:12.5px;color:var(--mut)}.mb b{font:400 24px 'Jua',sans-serif;color:var(--sky)}
+.mb.z{background:color-mix(in srgb,var(--red) 12%,var(--card))}.mb.z b{color:var(--red)}
+.op{font:400 22px 'Jua',sans-serif;color:var(--mut)}
+.ft{font-weight:700;margin:0 0 8px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.flow div{flex:1 1 140px;background:var(--soft);border-radius:14px;padding:12px;text-align:center;line-height:1.4}.flow div b{display:block}.flow div small{color:var(--mut);font-size:13px}.flow .hi{background:color-mix(in srgb,var(--sky) 20%,var(--card))}.ar{color:var(--sky);font-size:22px}
+.gr{width:100%;max-width:580px;display:block}.gr .ax{stroke:var(--mut);stroke-width:1.5}.gr .ln{fill:none;stroke-width:3.5;stroke-linecap:round}.gr .b{stroke:var(--sky);stroke-dasharray:8 7}.gr .r{stroke:var(--red)}.gr text{fill:var(--mut);font-size:14px;font-family:'Noto Sans KR',sans-serif}.gr .sm2{font-size:14px;font-weight:700;fill:var(--ink)}.gr .tr{fill:var(--red)}.gr .ty{fill:var(--warn)}.gr .gap{stroke:var(--warn);stroke-width:3}.gr .ptr{stroke-width:2}.gr .r2{stroke:var(--red)}.gr .y2{stroke:var(--warn)}
+.lg{display:grid;gap:4px;font-size:13.5px;margin-top:8px;line-height:1.5}.lg i{display:inline-block;width:24px;border-top:3.5px solid var(--red);vertical-align:4px;margin-right:8px}.lg i.b{border-top:3.5px dashed var(--sky)}
+.sm{font-weight:700;margin:12px 0 6px;font-size:15px}.stc>.sm:first-child{margin-top:0}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.sc{background:var(--soft);border-radius:14px;padding:10px 12px}.sc b{display:block;color:var(--sky);font-size:14.5px;margin-bottom:6px;line-height:1.35}.sc div{display:flex;flex-wrap:wrap;gap:4px}.sc span{font-size:13px;background:var(--card);border-radius:8px;padding:2px 8px;line-height:1.5}
+details.rf{margin-top:14px}details.rf summary{cursor:pointer;color:var(--sky);font-weight:700;min-height:44px;display:flex;align-items:center}
+.otool{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.otool .tip{margin:2px 0 0}.ot{font-size:22px}
+.osec{margin-bottom:16px}
+.oh{margin:14px 0 4px;font-weight:700;color:var(--sky);line-height:1.5}.oh.l1{font-size:17.5px;color:var(--ink);border-left:4px solid var(--sun);padding-left:10px}.oh.l2{font-size:16.5px}
+.ol{margin:3px 0;padding-left:18px;position:relative}.ol::before{content:'•';position:absolute;left:3px;color:var(--mut)}
+
 </style>
 <main class="wrap" id="main"></main>
 
@@ -459,7 +498,11 @@ const C=[
 [14,'보증의 효익: 고객의 {인식된 위험|인식된위험}을 감소시키고, 직원의 {사기}와 충성도를 향상시킨다.'],
 [14,'보증의 효익: 기업에게 뚜렷한 {기준}을 만들고, {즉각적}이고 적절한 반응을 유발한다.'],
 [14,'성공적 보증 조건 ①: {무조건적}이어야 한다 – {부수적} 조건이 많을수록 효력 감소'],
-[14,'성공적 보증 조건 ④·⑤: {이용}하기 편해야 한다 / {신뢰성}이 있어야 한다 – 실제로 {가능한} 것을 약속']
+[14,'성공적 보증 조건 ④·⑤: {이용}하기 편해야 한다 / {신뢰성}이 있어야 한다 – 실제로 {가능한} 것을 약속'],
+[1,'서비스 패키지 그림 예시: 핵심서비스 = 호텔 {숙박} / 가치 지원 서비스 = 호텔 {리셉션} / 가치 증대 서비스 = 호텔 {레스토랑}'],
+[1,'가치 지원 서비스(Enabling Service): 핵심 서비스 {이용 촉진|이용촉진}, 반드시 필요 / 가치 증대 서비스(Enhancing Service): 서비스 가치 증대, {경쟁사와의 차별|경쟁사와 차별|경쟁사와의차별}'],
+[1,'그림 영문명: 핵심서비스 = {Core Service|core} / 가치 지원 = {Enabling Service|enabling} / 가치 증대 = {Enhancing Service|enhancing} / 보조서비스 = {Supplementary Service|supplementary}'],
+[9,'직원에게 동기를 부여하는 직무환경 구축: {직장생활의 질|직장생활의질}(QWL) → {근로의식}(직무열의) → {직무활력}(육체적, 심리적 건강과 안정)']
 ];
 
 /* 객관식·OX: [단원, 문제, [보기], 정답 index, 해설] */
@@ -517,7 +560,11 @@ const M=[
 [13,'기업의 정책, 절차, 규정의 공정성은?',['절차 공정성','결과 공정성','상호작용 공정성','분배 공정성'],0,'절차 공정성.'],
 [14,'성공적인 서비스 보증의 조건이 아닌 것은?',['부수적 조건을 많이 붙여야 한다','무조건적이어야 한다','이해하기·설명하기 쉬워야 한다','이용하기 편해야 한다'],0,'부수적 조건이 많을수록 보증 효력 감소 → 무조건적이어야 한다.'],
 [14,'서비스 보증의 효익이 아닌 것은?',['고객의 인식된 위험을 증가시킨다','기업에게 뚜렷한 기준을 만든다','직원의 사기와 충성도를 향상시킨다','즉각적이고 적절한 반응을 유발한다'],0,'고객의 인식된 위험을 "감소"시킨다.'],
-[14,'OX: 성공적인 서비스 보증은 실제로 가능한 것을 약속해야 한다.',OX,0,'신뢰성이 있어야 한다.']
+[14,'OX: 성공적인 서비스 보증은 실제로 가능한 것을 약속해야 한다.',OX,0,'신뢰성이 있어야 한다.'],
+[1,'서비스 패키지 그림에서 "호텔 리셉션"은 어디에 해당하나?',['가치 지원 서비스','핵심서비스','가치 증대 서비스','서비스 보증'],0,'핵심 서비스 이용을 촉진하고 반드시 필요 → 가치 지원 서비스. 숙박 = 핵심서비스, 레스토랑 = 가치 증대 서비스.'],
+[1,'서비스 패키지 그림에서 "서비스 가치 증대, 경쟁사와의 차별"에 해당하는 예는?',['호텔 레스토랑','호텔 숙박','호텔 리셉션','호텔 예약'],0,'가치 증대 서비스(Enhancing Service) = 호텔 레스토랑.'],
+[9,'직원에게 동기를 부여하는 직무환경 구축의 흐름으로 옳은 것은?',['직장생활의 질(QWL) → 근로의식 → 직무활력','근로의식 → 직무활력 → 직장생활의 질(QWL)','직무활력 → 직장생활의 질(QWL) → 근로의식','임파워먼트 → 사보타지 → 이직'],0,'QWL → 근로의식(직무열의) → 직무활력(육체적, 심리적 건강과 안정).'],
+[12,'서비스 회복 패러독스 그래프에서, 서비스 실패 후 성공적으로 회복한 고객의 충성도는?',['실패를 겪지 않은 고객보다 더 높아진다','실패를 겪지 않은 고객과 같아진다','계속 낮은 상태로 남는다','실패 시점에도 떨어지지 않는다'],0,'실패 순간 잠깐 떨어지지만, 회복 후에는 실패가 없었던 고객(점선)보다 위로 올라간다.']
 ];
 
 /* 시험형 전체쓰기: PDF 원문 그대로. #으로 시작하는 줄 = 소제목 */
@@ -527,7 +574,11 @@ const EX=[
 핵심 서비스 : 본원적 요구를 충족하는 서비스
 보조서비스는 각 서비스의 부재가 핵심 서비스 제공에 미치는 영향에 따라 구분
 가치 지원 서비스 : 핵심 서비스 제공의 필요조건으로 가치 지원 서비스 없이 핵심 서비스 제공이 불가능하다
-가치 증대 서비스 : 핵심 서비스의 가치를 향상시켜주지만 핵심 서비스 제공의 필요 조건은 아니다`,
+가치 증대 서비스 : 핵심 서비스의 가치를 향상시켜주지만 핵심 서비스 제공의 필요 조건은 아니다
+!핵심서비스(Core Service) : 본원적 욕구 충족 ex) 호텔 숙박
+!가치 지원 서비스(Enabling Service) : 핵심 서비스 이용 촉진, 반드시 필요 ex) 호텔 리셉션
+!가치 증대 서비스(Enhancing Service) : 서비스 가치 증대, 경쟁사와의 차별 ex) 호텔 레스토랑
+!가치 지원 서비스 + 가치 증대 서비스 = 보조서비스(Supplementary Service)`,
 `'모기업 브랜드의 통제력 / 개입도'의 강도를 기준으로 브랜드를 유형화
 #(1) 개별 브랜드 전략
 모기업을 드러내지 않고 독자적인 개별 브랜드명으로 출시
@@ -703,6 +754,7 @@ PaaS(Product-as-a-Service) = Servitization : 제품 판매를 넘어 고객에�
 1) 서비스 성공여부를 좌우하는 고객접점을 신참직원에게 맡겨 두는 경우
 2) 서비스 훌륭하게 수행한 직원이 승진되어 서비스 업무를 떠나는 경우
 3) 우수 직원이 경쟁사로 이직하는 경우
+!직원에게 동기를 부여하는 직무환경 구축 : 직장생활의 질(QWL) → 근로의식(직무열의) → 직무활력(육체적, 심리적 건강과 안정)
 #(5) 서비스 사보타지를 예방하라
 직원이 서비스를 방해하거나 파괴하는 행위로써 기업의 내부마케팅 부재로 인해 발생 → 잘못된 채용 및 선발, 교육훈련부재, 조직충성도 저하 등
 남이 모르게 하는 은밀한 유형 / 다른 직원이나 고객에게 일부러 보여주는 공공연한 유형으로 분류
@@ -765,8 +817,56 @@ const total=E.length+C.length+M.length;
 const DK='asm-air-final-draft';
 let drafts={};try{drafts=JSON.parse(localStorage.getItem(DK)||'{}')||{}}catch(e){}
 const saveDraft=()=>{try{localStorage.setItem(DK,JSON.stringify(drafts))}catch(e){}};
-const lines=t=>t.split('\n').map(s=>({h:s[0]==='#',s:s.replace(/^#/,'')}));
+const lines=t=>t.split('\n').map(s=>({h:s[0]==='#',f:s[0]==='!',s:s.replace(/^[#!]/,'')}));
 const tri=s=>{const n=norm(s),o=new Set();if(n.length<3){o.add(n);return o}for(let i=0;i<n.length-2;i++)o.add(n.slice(i,i+3));return o};
+
+/* PDF에서 빨간 글씨로 강조된 핵심어 (단원 번호 순) */
+const KEYS=[[],
+['서비스패키지 = 핵심서비스 + 보조서비스(가치 지원 서비스 + 가치 증대 서비스)','부재','본원적','필요조건','향상','호텔 숙박','호텔 리셉션','호텔 레스토랑','보조서비스(Supplementary Service)'],
+['모기업 브랜드의 통제력 / 개입도','독자적인 개별 브랜드명','브랜드별 맞춤 마케팅','위기 전이 가능성 낮음 ↓','자유로운 포지셔닝','하나의 대표 브랜드','모브랜드 중심','마케팅 비용 절감 및 브랜드 가치 강화','위기','전이될 가능성 높음 ↑','신규 시장 진입·확장 및 포지셔닝 제한','독자적 서브 브랜드 결합','모브랜드 후광효과 + 서브브랜드 개성·차별화','신규 시장 진입 용이','마케팅·개별 관리','품질 보증','[개별브랜드] by [보증브랜드]','[보증브랜드]의 [개별브랜드]','중간 단계 전략','서브브랜드 = 모브랜드 주도 / 보증브랜드 = 개별브랜드 주도','브랜드 라인업의 등급','등급별 차별점','고객 세분화, 상위 상품 업그레이드 유도(Up-Selling), 브랜드 가치 보호','자기잠식(Cannibalization)','구매결정 피로감'],
+['혁신적 서비스','새로운 시장','10%','새로운 유형의 서비스','모방한 신상품','20%','새로운 것 추가','설계·전달 방법이 다른 서비스','기존 서비스를 수정 또는 개량','물리적 증거','새 이미지','재포지셔닝'],
+['7P','유용·편리·매력','효율·기능','고객 여정 지도(Customer Journey Map)',"'페인 포인트'",'① 제품 빌려주는 서비스','② 제품 다루는 사람을 고용하는 서비스','③ 두 가지를 결합한 서비스 (① + ②)','PaaS(Product-as-a-Service) = Servitization','개별적으로','이해하고, 경험하고, 체화하는 것','비전 및 가치 공유','직원 교육 및 훈련','내부 소통 활성화','보상 및 인정'],
+['고객 과업 수준','고객 유치 및 고객기대 관리','효과적인 고객 역할 수행과 고객만족','기여도와 공헌도','금전적, 시간적, 심리적 보상'],
+['고객의 신뢰','프로세스 설계','사전 테스트','고객편익 홍보','학습 기회 제공','모니터링과 불만사항'],
+['서비스 운영관리 기법 (4) - 실제 대기↓ / 고객 인식관리 기법 (6) - 체감 대기↓','수요','기업의 기회비용 손실','고객의 서비스 이용 기회 손실','초과예약','예약 중복과 예약 불이행(노쇼)','비수기 유도','시스템','FCFS = FIFO','서비스 보증 효과','단일 대기열','지그재그 대기열','모바일/가상 대기열','"서비스 전 대기가 서비스 중 대기보다 더 길게 느껴진다"','"점유된 시간은 점유되지 않은 시간보다 짧다"','"불확실한 대기가 더 길게 느껴진다"','지루함','불안감과 고객불만','일을 하고 있지 않는 직원과 안 쓰는 시설','고객 성향','업무 성격이나 중요도','가상 대기','물리적 대기시간 감소 및 대기시간 가상화'],
+['투우 경기 승패','고객과 기업이 접촉하는 모든 순간','고객 인식','주요 접점 & 세부 접점','연결','전체 서비스 품질','곱셈의 법칙','하나만 0이어도 총량이 0'],
+['서비스 능력(Service Competence) + 서비스 성향(Service Inclination)','현실적 직무 소개','성격 검사','후보자 행동 관찰','구조화된 인터뷰','BEI 면접','실무 지식 + 서비스 원칙, 기업의 가치관, 미션, 역할','지속적인 교육 훈련','확신','교육 프로그램','지원부서와 경영진','의사결정 권한','재량권','자발적 의사결정','조직상 장애물 제거','경영지원, 지식지원, 기술지원','서비스 성공여부를 좌우하는 고객접점','신참직원','승진','떠나는','우수 직원','이직','직장생활의 질(QWL)','근로의식(직무열의)','직무활력(육체적, 심리적 건강과 안정)','직원이 서비스를 방해하거나 파괴하는 행위','내부마케팅 부재','은밀한 유형','공공연한 유형','고객대상 직접 사보타지','서비스 프로세스 및 품질 사보타지','내부 조직자원 사보타지'],
+['고객과 강한 유대관계','이익 증가','고객 구매횟수, 구매량, 재구매 증가','운영비 감소','구전 효과','이직률 감소','고객생애가치 증가','신뢰 혜택','서비스 전환비용(Switching Costs)','사회적 혜택','특별대우 혜택'],
+['보상, 환불','감정 다스리기','서비스 개선','이타주의','문제점 조기 파악 및 해결 기회 제공','부정적 구전의 최소화','유용한 정보 제공'],
+['서비스 회복 패러독스','고객 만족도','재구매율'],
+['절차공정성','기업의 정책, 절차, 규정의 공정성','상호작용 공정성','직원이 고객에게 보이는 태도와 행동, 의사소통이 관련된 공정성','결과 공정성','고객의 경제적 손실과 심리적 불편에 대한 보상의 공정성'],
+['보상을 약속','신경','기준','반응','개선 노력','사기와 충성도','인식된 위험','무조건적이어야 한다','이해하기 쉽고 설명하기 쉬워야한다','고객에게 중요하고 적정해야 한다','이용하기 편해야 한다','신뢰성이 있어야 한다']
+];
+const KR=KEYS.map(a=>a.length?new RegExp(a.slice().sort((x,y)=>y.length-x.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null);
+function hl(s,ch){const r=KR[ch];if(!r)return esc(s);let o='',last=0;s.replace(r,(m,i)=>{o+=esc(s.slice(last,i))+`<mark class="k">${esc(m)}</mark>`;last=i+m.length;return m});return o+esc(s.slice(last))}
+
+/* 참고 그림: PDF에 있던 그림 3개 + 정리 그림 */
+const FIG={
+1:`<figure class="f"><div class="pk pk1"><p class="lb">가치 증대 서비스<small>Enhancing Service</small></p><div class="pk pk2"><p class="lb">가치 지원 서비스<small>Enabling Service</small></p><div class="pk pk3"><p class="lb">핵심서비스<small>Core Service</small></p><p class="ds">본원적 욕구 충족<br>ex) 호텔 숙박</p></div><p class="ds">핵심 서비스 이용 촉진, 반드시 필요<br>ex) 호텔 리셉션</p></div><p class="ds">서비스 가치 증대, 경쟁사와의 차별<br>ex) 호텔 레스토랑</p></div><p class="brace">가치 지원 + 가치 증대 = <b>보조서비스</b> (Supplementary Service)</p><figcaption>PDF 그림 · 서비스 패키지</figcaption></figure>`,
+2:`<figure class="f"><div class="axis"><span>모기업 브랜드 통제력·개입도 <b>강</b></span><span><b>약</b></span></div><div class="spec">${[['통합 브랜드','하나의 대표 브랜드 · 위기 전이 ↑'],['서브 브랜드','[모]+[서브] · 모브랜드 주도'],['보증 브랜드','[개별] by [보증] · 개별브랜드 주도 · 중간 단계'],['개별 브랜드','독자적 브랜드명 · 위기 전이 ↓']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div><div class="tier"><b>서비스 등급 전략</b>가격·품질·기능·고객층으로 라인업 등급 구분 → Up-Selling · 차별화가 모호하면 자기잠식</div><figcaption>정리 그림 · PDF 내용을 통제력 강약 순서로 정리</figcaption></figure>`,
+8:`<figure class="f"><div class="mul">${['예약','체크인','기내 서비스','수하물'].map((t,i)=>`<div class="mb${i===2?' z':''}"><small>${t}</small><b>${i===2?0:1}</b></div>`).join('<span class="op">×</span>')}<span class="op">=</span><div class="mb z"><small>전체 만족</small><b>0</b></div></div><p class="tip">곱셈의 법칙: 접점 하나만 0이어도 전체 서비스 품질과 만족도는 0</p><figcaption>정리 그림 · 항공 여정 접점으로 든 예시</figcaption></figure>`,
+9:`<figure class="f"><p class="ft">직원에게 동기를 부여하는 직무환경 구축</p><div class="flow"><div><b>직장생활의 질</b><small>QWL</small></div><span class="ar">→</span><div><b>근로의식</b><small>직무열의</small></div><span class="ar">→</span><div class="hi"><b>직무활력</b><small>육체적, 심리적 건강과 안정</small></div></div><figcaption>PDF 그림 · (4) 우수 직원을 유지하라</figcaption></figure>`,
+12:`<figure class="f"><svg class="gr" viewBox="0 0 480 260" role="img" aria-label="서비스 회복 패러독스 그래프"><line x1="40" y1="14" x2="40" y2="226" class="ax"/><line x1="40" y1="226" x2="472" y2="226" class="ax"/><text x="18" y="120" transform="rotate(-90 18 120)" text-anchor="middle">고객 충성도</text><text x="470" y="248" text-anchor="end">시간</text><path d="M44 192 C150 184,200 174,240 136 S380 94,466 82" class="ln b"/><path d="M44 192 C120 186,165 182,185 192 S212 228,228 220 S255 106,300 74 S410 46,466 36" class="ln r"/><line x1="410" y1="50" x2="410" y2="88" class="gap"/><text x="402" y="74" text-anchor="end" class="sm2">더 높아짐</text><text x="150" y="214" text-anchor="end" class="sm2 tr">서비스 실패</text><line x1="152" y1="210" x2="200" y2="214" class="ptr r2"/><text x="300" y="214" class="sm2 ty">서비스 회복</text><line x1="298" y1="210" x2="236" y2="204" class="ptr y2"/></svg><div class="lg"><span><i></i>서비스 실패 후 성공적으로 회복한 고객 (Customer with service failure and successful recovery)</span><span><i class="b"></i>서비스 실패가 없었던 고객 (Customers without service failure)</span></div><figcaption>PDF 그림 · 서비스 회복 패러독스</figcaption></figure>`
+};
+function struct(ch){
+  const L=lines(EX[ch-1]),r=KR[ch],G=[];let maj=null,card=null;
+  const nM=t=>{maj={t,c:[]};G.push(maj)},nC=t=>{if(!maj)nM('');card={t,k:[]};maj.c.push(card)};
+  L.forEach(l=>{
+    if(l.h){if(/^\(\d\)/.test(l.s))nC(l.s);else{nM(l.s);card=null}return}
+    if(!card)nC('');
+    const ks=r?(l.s.match(r)||[]):[];
+    if(ks.length)card.k.push(...ks);else card.k.push(l.s.length>24?l.s.slice(0,24)+'…':l.s);
+  });
+  return `<figure class="f"><div class="stc">${G.filter(g=>g.c.length).map(g=>`${g.t?`<p class="sm">${esc(g.t)}</p>`:''}<div class="sg">${g.c.map(c=>`<div class="sc">${c.t?`<b>${esc(c.t)}</b>`:''}<div>${[...new Set(c.k)].map(k=>`<span>${esc(k)}</span>`).join('')}</div></div>`).join('')}</div>`).join('')}</div><figcaption>정리 그림 · 한눈에 보는 구조 (소제목과 핵심어)</figcaption></figure>`;
+}
+const refBlock=ch=>`<div class="ref"><p class="rt">참고 그림</p>${FIG[ch]||''}${struct(ch)}</div>`;
+const refFold=ch=>`<details class="rf"><summary>참고 그림 보기</summary>${refBlock(ch)}</details>`;
+let hid=false;
+function renderO(){
+  const chs=chap?[chap]:TT.map((_,i)=>i).slice(1);
+  $('#main').innerHTML=`<div class="card otool"><div><b class="jua ot">원문 보기</b><p class="tip">빨간 글씨는 PDF에서 강조된 핵심어예요. 가리기를 켜면 빈칸을 눌러 하나씩 확인할 수 있어요.</p></div><button class="btn${hid?' pri':''}" id="hidek" aria-pressed="${hid}">${hid?'핵심어 보이기':'핵심어 가리기'}</button></div>`+
+  chs.map(ch=>`<section class="card osec"><h2 class="q">${ch}. ${esc(TT[ch])}</h2>${lines(EX[ch-1]).map(l=>l.h?`<p class="oh ${/^\(\d\)/.test(l.s)?'l2':'l1'}">${esc(l.s)}</p>`:`<p class="ol">${l.f?'<span class="fg">그림</span>':''}${hl(l.s,ch)}</p>`).join('')}${refBlock(ch)}<div class="btns"><button class="btn pri" data-go="${ch}">이 단원 시험형으로 풀기 →</button></div></section>`).join('');
+}
 
 function stats(){
   const ok=Object.keys(st.ok).length,no=Object.keys(st.no).length;
@@ -776,9 +876,11 @@ function stats(){
 }
 function build(){
   let L=[];
+  if(mode==='o'){list=[];return}
   const add=t=>D[t].forEach((q,i)=>L.push({t,i,id:t+i,ch:q[0]}));
   if(mode==='w'){add('e');add('c');add('m');L=L.filter(x=>st.no[x.id])}else add(mode);
   if(chap)L=L.filter(x=>x.ch===chap);
+  L.sort((a,b)=>a.ch-b.ch);
   if(shuf)for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
   list=L;idx=0;
 }
@@ -789,6 +891,8 @@ function tabs(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttrib
 
 function render(){
   const m=$('#main');
+  document.body.classList.toggle('hidek',mode==='o'&&hid);
+  if(mode==='o'){renderO();return}
   if(!list.length){m.innerHTML=`<p class="empty card">${mode==='w'?'오답노트가 비어 있어요. 틀린 문제가 생기면 여기에 모입니다.':'이 단원에는 이 유형의 문제가 없어요. 다른 유형을 골라 보세요.'}</p>`;return}
   const it=list[idx],q=D[it.t][it.i];
   const tag={e:'시험형 전체쓰기',r:'서술형',c:'빈칸',m:'객관식'}[it.t];
@@ -839,9 +943,9 @@ function gradeE(kind){
       let t=l.s;
       if(kind==='head'&&!l.h)return '';
       if(kind==='first'&&!l.h)t=t.slice(0,Math.min(5,Math.ceil(t.length/5)))+' …';
-      return `<li class="${l.h?'h ':''}${kind==='full'?'':'hint'}"><span class="mk">·</span><div>${esc(t)}</div><span></span></li>`;
+      return `<li class="${l.h?'h ':''}${kind==='full'?'':'hint'}"><span class="mk">·</span><div>${l.f&&kind==='full'?'<span class="fg">그림</span>':''}${kind==='full'&&!l.h?hl(t,it.ch):esc(t)}</div><span></span></li>`;
     }).join('');
-    $('#out').innerHTML=`<ul class="ex">${body}</ul>`;
+    $('#out').innerHTML=`<ul class="ex">${body}</ul>${kind==='full'?refBlock(it.ch):''}`;
     return;
   }
   const txt=norm($('#ta').value);
@@ -850,13 +954,13 @@ function gradeE(kind){
     const g=tri(l.s);let k=0;g.forEach(x=>{if(txt.includes(x))k++});
     const r=g.size?k/g.size:1;got+=k;all+=g.size;
     const cls=r>=.6?'hit':r>=.3?'part':'miss';c[cls]++;
-    return `<li class="${l.h?'h ':''}${cls}"><span class="mk">${cls==='hit'?'✓':cls==='part'?'△':'✗'}</span><div>${esc(l.s)}</div><span class="pc">${Math.round(r*100)}%</span></li>`;
+    return `<li class="${l.h?'h ':''}${cls}"><span class="mk">${cls==='hit'?'✓':cls==='part'?'△':'✗'}</span><div>${l.f?'<span class="fg">그림</span>':''}${l.h?esc(l.s):hl(l.s,it.ch)}</div><span class="pc">${Math.round(r*100)}%</span></li>`;
   }).join('');
   const pct=all?Math.round(got/all*100):0;
   $('#out').innerHTML=`<div class="sum"><span class="big">전체 일치 ${pct}%</span><span style="color:var(--ok)">✓ ${c.hit}줄</span><span style="color:var(--warn)">△ ${c.part}줄</span><span style="color:var(--red)">✗ ${c.miss}줄</span></div>
   <ul class="ex">${body}</ul>
   <div class="btns"><button class="btn" data-self="1">다 외웠음 ✓</button><button class="btn red" data-self="0">다시 외우기 (오답노트)</button></div>
-  <p class="tip">✓ 거의 다 씀 · △ 일부만 씀 · ✗ 빠뜨림. 빨간 줄만 다시 외우고 또 써 보세요.</p>`;
+  <p class="tip">✓ 거의 다 씀 · △ 일부만 씀 · ✗ 빠뜨림. 빨간 줄만 다시 외우고 또 써 보세요.</p>${refBlock(it.ch)}`;
   mark(it.id,c.part+c.miss===0);
 }
 function checkC(reveal){
@@ -869,7 +973,7 @@ function checkC(reveal){
     if(!ok){all=false;inp.insertAdjacentHTML('afterend',`<span class="fix">${esc(alts[0])}</span>`)}
   });
   mark(it.id,all);
-  $('#out').innerHTML=all?'<p class="score" style="color:var(--ok)">전부 정답! 잘했어요 🎉</p>':`<div class="btns"><button class="btn" data-self="1">사실 맞았음 (오타 등)</button></div>`;
+  $('#out').innerHTML=(all?'<p class="score" style="color:var(--ok)">전부 정답! 잘했어요 🎉</p>':`<div class="btns"><button class="btn" data-self="1">사실 맞았음 (오타 등)</button></div>`)+refFold(it.ch);
 }
 function pickM(btn){
   const it=list[idx],q=M[it.i],o=+btn.dataset.o;
@@ -877,13 +981,16 @@ function pickM(btn){
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.o===q[3])b.classList.add('ok')});
   if(o!==q[3])btn.classList.add('no');
   mark(it.id,o===q[3]);
-  $('#out').innerHTML=`<div class="exp"><b>${o===q[3]?'정답':'오답'}</b> · ${esc(q[4])}</div>`;
+  $('#out').innerHTML=`<div class="exp"><b>${o===q[3]?'정답':'오답'}</b> · ${esc(q[4])}</div>`+refFold(it.ch);
 }
 
 function go(d){if(!list.length)return;idx=(idx+d+list.length)%list.length;render();window.scrollTo({top:document.querySelector('.ctl').offsetTop,behavior:'smooth'})}
 
 document.addEventListener('click',e=>{
+  const mk=e.target.closest('mark.k');if(mk&&document.body.classList.contains('hidek')){mk.classList.toggle('shown');return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){mode='e';chap=+b.dataset.go;tabs();chips();build();render();window.scrollTo({top:document.querySelector('.ctl').offsetTop});return}
+  if(b.id==='hidek'){hid=!hid;render();return}
   if(b.dataset.m){mode=b.dataset.m;tabs();build();render();return}
   if(b.dataset.c!==undefined){chap=+b.dataset.c;chips();build();render();return}
   if(b.dataset.o!==undefined){pickM(b);return}
