@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>항공서비스마케팅 기말 암기 드릴</title>
-<meta name="claude:search" content="항공서비스마케팅 기말고사 범위 14개 단원을 시험형 전체쓰기(단원 제목만 보고 원문을 전부 써서 줄별 채점), 빈칸 채우기, 객관식·OX로 반복 암기하고, PDF 원문을 핵심어 강조와 함께 읽는 문제 앱. 원문 탭에서는 핵심어를 가렸다가 하나씩 확인할 수 있고 정답에는 참고 그림이 붙는다. 직접 쓴 답을 원문과 줄마다 비교해 채점하고 틀린 문제는 오답노트에 모인다. 하늘색 헤더에 구름과 비행기 진도 표시가 있는 밝고 둥근 카드형 화면.">
+<meta name="claude:search" content="항공서비스마케팅 기말고사 범위 14개 단원을 시험형 전체쓰기(단원 제목만 보고 원문을 전부 써서 줄별 채점), 빈칸 채우기, 객관식·OX로 반복 암기하고, PDF 원문을 핵심어 강조와 함께 읽는 문제 앱. 시험형 쓰기에서는 원문을 화면 오른쪽에 나란히 띄워 놓고 쓸 수 있다. 원문 탭에서는 핵심어를 가렸다가 하나씩 확인할 수 있고 정답에는 참고 그림이 붙는다. 직접 쓴 답을 원문과 줄마다 비교해 채점하고 틀린 문제는 오답노트에 모인다. 하늘색 헤더에 구름과 비행기 진도 표시가 있는 밝고 둥근 카드형 화면.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +92,21 @@ h1{font:400 clamp(30px,5.6vw,48px)/1.1 'Jua','Noto Sans KR',sans-serif;margin:0 
 
 <style>
 main.wrap{padding:22px 18px 70px}
+main.wrap.wide{max-width:1560px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.pane{position:sticky;top:calc(var(--ctlh,150px) + 10px);max-height:calc(100vh - var(--ctlh,150px) - 20px);overflow:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 20px 20px;box-shadow:0 10px 30px -18px rgba(40,80,160,.35)}
+.ph{position:sticky;top:0;z-index:1;background:var(--card);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ph .jua{font-size:19px;color:var(--sky)}.ph .sp{flex:1}
+.btn.sm{min-height:38px;padding:4px 12px;font-size:14px;border-radius:12px}
+.btn.side{border-color:var(--sky);color:var(--sky);font-weight:700}
+.btn.side[aria-pressed=true]{background:var(--soft)}
+.pane .pb>p{border-radius:8px;padding-top:1px;padding-bottom:1px}
+.pane .pb>p.miss{background:color-mix(in srgb,var(--red) 11%,transparent)}
+.pane .pb>p.part{background:color-mix(in srgb,var(--warn) 13%,transparent)}
+.pane.hidek .ref{display:none}
+.split textarea.big{min-height:calc(100vh - var(--ctlh,150px) - 300px)}
+@media(max-width:999px){.split{display:block}.pane{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:62vh;border-radius:22px 22px 0 0;z-index:30;box-shadow:0 -12px 40px rgba(20,40,90,.3)}.lcol{padding-bottom:62vh}.split textarea.big{min-height:300px}}
+
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,3vw,30px);box-shadow:0 10px 30px -18px rgba(40,80,160,.35)}
 .meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:10px;flex-wrap:wrap}
 .meta .chp{background:var(--soft);color:var(--sky);border-radius:99px;padding:3px 12px;font-weight:700}
@@ -861,7 +876,15 @@ function struct(ch){
 }
 const refBlock=ch=>`<div class="ref"><p class="rt">참고 그림</p>${FIG[ch]||''}${struct(ch)}</div>`;
 const refFold=ch=>`<details class="rf"><summary>참고 그림 보기</summary>${refBlock(ch)}</details>`;
-let hid=false;
+let hid=false,paneHid=false,side=false;
+try{side=localStorage.getItem('asm-air-side')==='1'}catch(e){}
+const setSide=v=>{side=v;try{localStorage.setItem('asm-air-side',v?'1':'0')}catch(e){}};
+function pane(ch){
+  return `<aside class="pane${paneHid?' hidek':''}" aria-label="원문"><div class="ph"><b class="jua">${ch}. ${esc(TT[ch])} · 원문</b><span class="sp"></span><button class="btn sm${paneHid?' pri':''}" id="phid">${paneHid?'핵심어 보이기':'핵심어 가리기'}</button><button class="btn sm" id="pclose" aria-label="옆 원문 닫기">닫기 ✕</button></div>
+  <div class="pb">${lines(EX[ch-1]).map((l,i)=>l.h?`<p class="oh ${/^\(\d\)/.test(l.s)?'l2':'l1'}" data-i="${i}">${esc(l.s)}</p>`:`<p class="ol" data-i="${i}">${l.f?'<span class="fg">그림</span>':''}${hl(l.s,ch)}</p>`).join('')}${refBlock(ch)}</div></aside>`;
+}
+const ctlH=()=>{const c=document.querySelector('.ctl');if(c)document.documentElement.style.setProperty('--ctlh',c.offsetHeight+'px')};
+addEventListener('resize',ctlH);
 function renderO(){
   const chs=chap?[chap]:TT.map((_,i)=>i).slice(1);
   $('#main').innerHTML=`<div class="card otool"><div><b class="jua ot">원문 보기</b><p class="tip">빨간 글씨는 PDF에서 강조된 핵심어예요. 가리기를 켜면 빈칸을 눌러 하나씩 확인할 수 있어요.</p></div><button class="btn${hid?' pri':''}" id="hidek" aria-pressed="${hid}">${hid?'핵심어 보이기':'핵심어 가리기'}</button></div>`+
@@ -892,6 +915,7 @@ function tabs(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttrib
 function render(){
   const m=$('#main');
   document.body.classList.toggle('hidek',mode==='o'&&hid);
+  $('#main').classList.remove('wide');
   if(mode==='o'){renderO();return}
   if(!list.length){m.innerHTML=`<p class="empty card">${mode==='w'?'오답노트가 비어 있어요. 틀린 문제가 생기면 여기에 모입니다.':'이 단원에는 이 유형의 문제가 없어요. 다른 유형을 골라 보세요.'}</p>`;return}
   const it=list[idx],q=D[it.t][it.i];
@@ -901,7 +925,7 @@ function render(){
   if(it.t==='e'){
     const n=lines(q[1]).length;
     h+=`<p class="q">${it.ch}. ${esc(TT[it.ch])}</p><textarea class="big" id="ta" placeholder="PDF에 나온 내용을 전부 써 보세요. (총 ${n}줄)"></textarea>
-    <div class="btns"><button class="btn pri" id="gradeE">채점하기</button><button class="btn" id="hintH">소제목 힌트</button><button class="btn" id="hintF">첫 글자 힌트</button><button class="btn" id="peekE">원문 보기</button><button class="btn" id="clr">지우기</button></div>
+    <div class="btns"><button class="btn pri" id="gradeE">채점하기</button><button class="btn" id="hintH">소제목 힌트</button><button class="btn" id="hintF">첫 글자 힌트</button><button class="btn side" id="sideT" aria-pressed="${side}">${side?'옆 원문 닫기':'원문 옆에 띄우기'}</button><button class="btn" id="peekE">원문 보기</button><button class="btn" id="clr">지우기</button></div>
     <p class="tip">쓴 내용은 자동 저장돼요. 줄마다 원문과 얼마나 같은지 비교해서 채점해요.</p><div id="out"></div>`;
   }else if(it.t==='r'){
     h+=`<p class="q">${esc(q[1])}</p><textarea id="ta" placeholder="기억나는 대로 전부 써 보세요. 키워드로 자동 채점합니다."></textarea>
@@ -916,8 +940,11 @@ function render(){
     h+=`<p class="q">${esc(q[1])}</p><div class="opts">${order.map((o,n)=>`<button class="opt" data-o="${o}"><b>${q[2]===OX?'':(n+1)+'.'}</b><span>${esc(q[2][o])}</span></button>`).join('')}</div><div id="out"></div>`;
   }
   h=`<div class="card">${h}</div>`;
+  const sp=it.t==='e'&&side;
   h+=`<div class="nav"><button class="btn" id="prev">← 이전</button><span class="cnt">${idx+1} / ${list.length}</span><button class="btn pri" id="next">다음 →</button></div>`;
-  m.innerHTML=h;
+  m.classList.toggle('wide',sp);
+  m.innerHTML=sp?`<div class="split"><div class="lcol">${h}</div>${pane(it.ch)}</div>`:h;
+  ctlH();
   if(it.t==='e'&&drafts[it.id])$('#ta').value=drafts[it.id];
   const f=m.querySelector('textarea,.cz input');if(f&&matchMedia('(min-width:700px)').matches)f.focus();
 }
@@ -945,22 +972,23 @@ function gradeE(kind){
       if(kind==='first'&&!l.h)t=t.slice(0,Math.min(5,Math.ceil(t.length/5)))+' …';
       return `<li class="${l.h?'h ':''}${kind==='full'?'':'hint'}"><span class="mk">·</span><div>${l.f&&kind==='full'?'<span class="fg">그림</span>':''}${kind==='full'&&!l.h?hl(t,it.ch):esc(t)}</div><span></span></li>`;
     }).join('');
-    $('#out').innerHTML=`<ul class="ex">${body}</ul>${kind==='full'?refBlock(it.ch):''}`;
+    $('#out').innerHTML=`<ul class="ex">${body}</ul>${kind==='full'&&!side?refBlock(it.ch):''}`;
     return;
   }
   const txt=norm($('#ta').value);
-  let got=0,all=0,c={hit:0,part:0,miss:0};
+  let got=0,all=0,c={hit:0,part:0,miss:0};const res=[];
   const body=L.map(l=>{
     const g=tri(l.s);let k=0;g.forEach(x=>{if(txt.includes(x))k++});
     const r=g.size?k/g.size:1;got+=k;all+=g.size;
-    const cls=r>=.6?'hit':r>=.3?'part':'miss';c[cls]++;
+    const cls=r>=.6?'hit':r>=.3?'part':'miss';c[cls]++;res.push(cls);
     return `<li class="${l.h?'h ':''}${cls}"><span class="mk">${cls==='hit'?'✓':cls==='part'?'△':'✗'}</span><div>${l.f?'<span class="fg">그림</span>':''}${l.h?esc(l.s):hl(l.s,it.ch)}</div><span class="pc">${Math.round(r*100)}%</span></li>`;
   }).join('');
   const pct=all?Math.round(got/all*100):0;
   $('#out').innerHTML=`<div class="sum"><span class="big">전체 일치 ${pct}%</span><span style="color:var(--ok)">✓ ${c.hit}줄</span><span style="color:var(--warn)">△ ${c.part}줄</span><span style="color:var(--red)">✗ ${c.miss}줄</span></div>
   <ul class="ex">${body}</ul>
   <div class="btns"><button class="btn" data-self="1">다 외웠음 ✓</button><button class="btn red" data-self="0">다시 외우기 (오답노트)</button></div>
-  <p class="tip">✓ 거의 다 씀 · △ 일부만 씀 · ✗ 빠뜨림. 빨간 줄만 다시 외우고 또 써 보세요.</p>${refBlock(it.ch)}`;
+  <p class="tip">✓ 거의 다 씀 · △ 일부만 씀 · ✗ 빠뜨림. 빨간 줄만 다시 외우고 또 써 보세요.</p>${side?'':refBlock(it.ch)}`;
+  document.querySelectorAll('.pane [data-i]').forEach(e=>{e.classList.remove('hit','part','miss');const v=res[+e.dataset.i];if(v)e.classList.add(v)});
   mark(it.id,c.part+c.miss===0);
 }
 function checkC(reveal){
@@ -987,10 +1015,12 @@ function pickM(btn){
 function go(d){if(!list.length)return;idx=(idx+d+list.length)%list.length;render();window.scrollTo({top:document.querySelector('.ctl').offsetTop,behavior:'smooth'})}
 
 document.addEventListener('click',e=>{
-  const mk=e.target.closest('mark.k');if(mk&&document.body.classList.contains('hidek')){mk.classList.toggle('shown');return}
+  const mk=e.target.closest('mark.k');if(mk&&mk.closest('.hidek')){mk.classList.toggle('shown');return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go){mode='e';chap=+b.dataset.go;tabs();chips();build();render();window.scrollTo({top:document.querySelector('.ctl').offsetTop});return}
   if(b.id==='hidek'){hid=!hid;render();return}
+  if(b.id==='sideT'||b.id==='pclose'){const ta=$('#ta'),v=ta?ta.value:'',o=$('#out')?$('#out').innerHTML:'';setSide(b.id==='sideT'?!side:false);render();if($('#ta'))$('#ta').value=v;if($('#out'))$('#out').innerHTML=o;return}
+  if(b.id==='phid'){paneHid=!paneHid;const p=document.querySelector('.pane');p.classList.toggle('hidek',paneHid);p.querySelectorAll('mark.shown').forEach(x=>x.classList.remove('shown'));b.textContent=paneHid?'핵심어 보이기':'핵심어 가리기';b.classList.toggle('pri',paneHid);return}
   if(b.dataset.m){mode=b.dataset.m;tabs();build();render();return}
   if(b.dataset.c!==undefined){chap=+b.dataset.c;chips();build();render();return}
   if(b.dataset.o!==undefined){pickM(b);return}
@@ -1013,6 +1043,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='ta'&&list[idx]&&list[idx].t==='e'){drafts[list[idx].id]=e.target.value;saveDraft()}});
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&side&&document.querySelector('.pane')){document.querySelector('#pclose').click();return}
   if(e.key==='Enter'&&e.target.matches('.cz input')){e.preventDefault();if(document.querySelector('.cz input.ok,.cz input.no'))go(1);else checkC(false);return}
   if(e.target.matches('input,textarea'))return;
   if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);
